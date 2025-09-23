@@ -6,6 +6,17 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+// Route::get('/example', function () {
+// 	return 'This is an example route';
+// });
+
+// Route::get('/example2', function () {
+// 	return 'This is another example route';
+// });
+
+// Route::get('/example2', [App\Http\Controllers\ExampleController::class, 'index']);
+
+
 Route::get('/example2/{id}', [App\Http\Controllers\ExampleController::class,'index']);
 
 Route::get('/users',[
@@ -16,8 +27,9 @@ Route::get('/posts',[
 	App\Http\Controllers\PostController::class,'index'
 ]);
 
-Route::resource('posts', App\Http\Controllers\PostController::class);
+Route::resource('posts', App\Http\Controllers\PostController::class);//otomatis pake semua route CRUD
 
+//menentukan nilai ganjil genap di route
 Route::get('/ganjil/{number}', function ($number) {
 	if ($number % 2 == 0) {
 		dd("$number adalah bilangan genap");
@@ -25,6 +37,9 @@ Route::get('/ganjil/{number}', function ($number) {
 		dd("$number adalah bilangan ganjil");
 	}
 });
+
+
+//NEW POST MAS IVAN NO UI
 
 Route::get('/newposts',[
 	App\Http\Controllers\PostnewController::class,'index'
